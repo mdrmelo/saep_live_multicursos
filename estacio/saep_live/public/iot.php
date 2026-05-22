@@ -1,0 +1,4 @@
+<?php session_start(); require_once '../config/db.php'; if(!isset($_SESSION['user'])){header('Location:index.php');exit;} include 'header.php'; ?>
+<div class="card"><h2>Monitoramento IoT real - ESP32</h2><p class="muted">Endpoint: /api/receber_iot.php com api_key SENAI-IOT-123.</p></div><div class="card" id="leituras">Carregando...</div>
+<script>async function load(){let r=await fetch('../api/iot_leituras.php');let d=await r.json();let h='<table><tr><th>Data</th><th>Dispositivo</th><th>Temperatura</th><th>Umidade</th><th>Status</th><th>IP</th></tr>';d.forEach(x=>h+=`<tr><td>${x.criado_em}</td><td>${x.dispositivo}</td><td>${x.temperatura}</td><td>${x.umidade}</td><td>${x.status}</td><td>${x.ip}</td></tr>`);leituras.innerHTML=h+'</table>';}setInterval(load,3000);load();</script>
+<?php include 'footer.php'; ?>

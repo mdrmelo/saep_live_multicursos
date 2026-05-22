@@ -1,0 +1,83 @@
+# PATCH CORRIGIDO — Curso de Administração
+
+Sistema: saep_live_multicursos
+
+## Arquivos da pasta
+
+1. `001_integracao_administracao_corrigido.sql`
+   - Cria/atualiza tabelas necessárias.
+   - Cadastra curso Administração.
+   - Cadastra disciplinas.
+   - Cadastra turma ADM-2026.
+   - Cadastra alunos.
+   - Cadastra competências.
+
+2. `config_cursos_patch.php`
+   - Arquivo PHP corrigido para centralizar cursos.
+   - Contém Administração no array `$CURSOS_DISPONIVEIS`.
+   - Contém função `renderSelectCursos()` corrigida.
+
+3. `turma_administracao_adm_2026_corrigido.csv`
+   - CSV com 21 alunos da turma de Administração.
+
+4. `importar_turma_administracao_corrigido.php`
+   - Importador CSV via PHP.
+   - Requer arquivo `conexao.php` com objeto `$pdo`.
+
+5. `dashboard_administracao_corrigido.php`
+   - Snippet de dashboard com total de alunos, questões e turmas.
+
+## Correções realizadas
+
+- Corrigida saída HTML do `<option>`.
+- Adicionado `ENT_QUOTES` e `UTF-8` no `htmlspecialchars`.
+- Adicionadas funções auxiliares:
+  - `obterNomeCurso()`
+  - `obterDisciplinasAdministracao()`
+- Adicionado fechamento `?>` no arquivo PHP.
+- SQL reorganizado e protegido com:
+  - `CREATE TABLE IF NOT EXISTS`
+  - `ON DUPLICATE KEY UPDATE`
+  - `SET NAMES utf8mb4`
+- CSV salvo com suporte a acentuação.
+- Importador PHP com validação de arquivo e conexão.
+
+## Como aplicar
+
+### Pelo phpMyAdmin
+
+1. Acesse o phpMyAdmin.
+2. Selecione ou crie o banco `saep_live_multicursos`.
+3. Clique em **Importar**.
+4. Selecione o arquivo:
+
+```text
+001_integracao_administracao_corrigido.sql
+```
+
+5. Clique em **Executar**.
+
+### Pelo terminal
+
+```bash
+mysql -u root -p saep_live_multicursos < 001_integracao_administracao_corrigido.sql
+```
+
+## Como testar
+
+Execute no phpMyAdmin:
+
+```sql
+SELECT * FROM cursos WHERE curso_codigo = 'ADM';
+
+SELECT * FROM users
+WHERE curso_codigo = 'ADM'
+AND turma = 'ADM-2026';
+
+SELECT * FROM competencias
+WHERE curso_codigo = 'ADM';
+```
+
+## Observação
+
+O arquivo enviado originalmente `config_cursos_patch.php` estava funcional, mas foi melhorado para evitar problemas de HTML, acentuação e segurança na renderização.

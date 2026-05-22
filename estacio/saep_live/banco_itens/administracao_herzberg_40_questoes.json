@@ -1,0 +1,7 @@
+{
+  "curso_codigo": "ADMINISTRACAO",
+  "curso_nome": "Administração",
+  "tema": "Gestão de Pessoas, Motivação, Engajamento, QVT e Produtividade Humana",
+  "total_questoes": 40,
+  "observacao": "As 40 questões completas estão no SQL do patch, com alternativas A-E, gabarito e justificativa contextualizada. Use este JSON como identificador do banco de itens do curso de Administração."
+}

@@ -1,0 +1,5 @@
+<?php session_start(); require_once '../config/db.php'; if(!isset($_SESSION['user']) || $_SESSION['user']['perfil']!=='professor'){header('Location:index.php');exit;} include 'header.php'; ?>
+<div class="card"><h2>Relatórios da turma</h2><button onclick="window.print()">Imprimir / salvar PDF</button></div>
+<div class="card"><table><tr><th>Aluno</th><th>Curso</th><th>Data</th><th>Nota</th><th>Acertos</th><th>Ação</th></tr>
+<?php $rs=$pdo->query("SELECT t.*,u.nome,c.nome curso FROM tentativas t JOIN usuarios u ON u.id=t.usuario_id JOIN cursos c ON c.codigo=t.curso_codigo WHERE t.status='finalizada' ORDER BY t.fim DESC"); foreach($rs as $r){echo '<tr><td>'.htmlspecialchars($r['nome']).'</td><td>'.htmlspecialchars($r['curso']).'</td><td>'.$r['fim'].'</td><td>'.$r['nota'].'</td><td>'.$r['acertos'].'/'.$r['total_questoes'].'</td><td><a href="resultado.php?id='.$r['id'].'">abrir</a> | <a href="relatorio_saep.php?tentativa_id='.$r['id'].'">SAEP</a></td></tr>'; } ?>
+</table></div><?php include 'footer.php'; ?>

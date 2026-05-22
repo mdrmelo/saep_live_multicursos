@@ -1,0 +1,11 @@
+Ajuste realizado com base nos dois documentos de matriz curricular enviados:
+
+1. Técnico em Internet das Coisas - IoT
+- Carga horária: 1200h
+- Competência geral relacionada a sistemas embarcados, sensoriamento, monitoramento e controle automatizado.
+- Unidades curriculares incorporadas: Lógica de Programação, Fundamentos de TI, Eletrônica Aplicada, Instrumentação, Redes de Computadores, Sistemas Embarcados, Drivers, Interfaces Eletrônicas, Sensores, Interface de Usuário para IoT, Integração de Equipamentos, Redes IoT e Manutenção de Redes.
+
+2. Técnico em Desenvolvimento de Sistemas
+- Carga horária: 1200h
+- Competência geral relacionada ao desenvolvimento e programação de sistemas com qualidade, usabilidade, integridade e segurança.
+- Unidades curriculares incorporadas: FrontEnd, Sistemas Operacionais, Arquitetura de Computadores, Lógica, Modelagem, Aplicativos, Banco de Dados, Sistemas de Banco de Dados, Estrutura de Dados, Desenvolvimento de Sistemas, Manutenção, IoT, Testes, Implantação e Projeto Integrador.

@@ -1,0 +1,1 @@
+<?php require_once '../config/db.php'; header('Content-Type: application/json; charset=utf-8'); echo json_encode($pdo->query('SELECT * FROM leituras_iot ORDER BY id DESC LIMIT 30')->fetchAll(), JSON_UNESCAPED_UNICODE); ?>

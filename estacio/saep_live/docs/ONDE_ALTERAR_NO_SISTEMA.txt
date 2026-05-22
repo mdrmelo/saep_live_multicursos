@@ -1,0 +1,32 @@
+ARQUIVOS PRINCIPAIS DO PATCH
+
+1) public/index.php
+- Nova tela de login com seleção de curso.
+
+2) api/login.php
+- Valida matrícula + senha + curso_codigo.
+- Salva o curso escolhido na sessão:
+  $_SESSION['curso_codigo']
+  $_SESSION['curso_nome']
+
+3) config/cursos.php
+- Lista central dos cursos disponíveis no login.
+
+4) config/helpers_multicursos.php
+- Funções para validar curso, exigir login e recuperar curso atual.
+
+5) database/001_patch_multicursos_login_questoes.sql
+- Cria tabela cursos.
+- Garante coluna curso_codigo em users, turmas, questoes, respostas e provas.
+- Cria índices.
+- Insere 40 questões de Administração na tabela banco_questoes_saep.
+
+6) public/prova_multicursos_exemplo.php
+- Exemplo de página de prova filtrada por curso.
+
+REGRA PRINCIPAL
+Toda consulta de questões precisa ter:
+WHERE curso_codigo = ?
+
+Toda consulta de aluno/turma/resultado precisa considerar:
+$_SESSION['curso_codigo']

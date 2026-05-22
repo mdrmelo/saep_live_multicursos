@@ -1,0 +1,13 @@
+diff --git a/config_cursos_patch.php b/config_cursos_patch.php
+--- a/config_cursos_patch.php
++++ b/config_cursos_patch.php
+@@ -1,44 +1,69 @@
++Arquivo corrigido disponível em:
++SAEP_ADMINISTRACAO_PATCH_CORRIGIDO/config_cursos_patch.php
++
++Também foram incluídos:
++- 001_integracao_administracao_corrigido.sql
++- turma_administracao_adm_2026_corrigido.csv
++- importar_turma_administracao_corrigido.php
++- dashboard_administracao_corrigido.php
++- LEIA-ME_APLICACAO.txt
